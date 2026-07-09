@@ -1,0 +1,31 @@
+-- CreateTable
+CREATE TABLE "reports" (
+    "id" TEXT NOT NULL,
+    "projectId" TEXT,
+    "documentId" TEXT NOT NULL,
+    "reportType" TEXT NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'draft',
+    "clientName" TEXT NOT NULL,
+    "clientAddress" TEXT,
+    "spocName" TEXT,
+    "spocDesignation" TEXT,
+    "spocEmail" TEXT,
+    "scope" TEXT,
+    "auditTypes" TEXT[],
+    "reportReleaseDate" TEXT,
+    "releaseDate" TEXT,
+    "periodStart" TEXT,
+    "periodEnd" TEXT,
+    "stage1Status" TEXT DEFAULT 'Ongoing',
+    "stage1Start" TEXT,
+    "stage1End" TEXT,
+    "stage1Days" INTEGER NOT NULL DEFAULT 0,
+    "stage2Status" TEXT DEFAULT 'Due',
+    "stage2Start" TEXT,
+    "stage2End" TEXT,
+    "stage2Days" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "reports_pkey" PRIMARY KEY ("id")
+);

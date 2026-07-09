@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx prisma *)",
+      "Bash(node -e \"require\\('dotenv'\\).config\\(\\); console.log\\('DATABASE_URL =', JSON.stringify\\(process.env.DATABASE_URL\\)\\);\")",
+      "Bash(findstr zod *)",
+      "Bash(echo \"===EXIT $?===\")",
+      "Bash(npm run *)",
+      "Bash(npx tsc *)",
+      "Bash(pnpm --filter @cyberops/web type-check)",
+      "Bash(python -c \"import sys; f=open\\('Stage-one-Audit-report.doc','rb'\\); print\\(f.read\\(8\\)\\)\")",
+      "Bash(xxd)",
+      "Bash(where soffice *)",
+      "Bash(where libreoffice *)",
+      "PowerShell($w = New-Object -ComObject Word.Application -ErrorAction SilentlyContinue; if \\($w\\) { Write-Output \\(\"Word available: \" + $w.Version\\); $w.Quit\\(\\) } else { Write-Output \"no Word COM\" })",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

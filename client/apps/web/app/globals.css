@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* LIGHT — "Material Able" palette: #f4f7fa body, white cards, #4680ff blue
+     primary, #ff5370 danger. */
+  :root {
+    --background: 210 33% 97%;
+    --foreground: 209 26% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 209 26% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 26% 18%;
+
+    --primary: 221 100% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 33% 94%;
+    --secondary-foreground: 209 26% 18%;
+
+    --muted: 210 33% 94%;
+    --muted-foreground: 208 12% 45%;
+
+    --accent: 210 33% 94%;
+    --accent-foreground: 209 26% 18%;
+
+    --destructive: 350 100% 66%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 24% 89%;
+    --input: 210 24% 89%;
+    --ring: 221 100% 64%;
+
+    --radius: 0.6rem;
+
+    /* Render native controls (select dropdowns, date pickers, scrollbars) light. */
+    color-scheme: light;
+  }
+
+  /* DARK — deep navy dashboard: #080C16 body, #212445 cards, #4680ff accent. */
+  .dark {
+    --background: 223 47% 6%;
+    --foreground: 210 30% 96%;
+
+    --card: 233 30% 18%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 233 30% 18%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 221 100% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 233 24% 24%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 233 24% 24%;
+    --muted-foreground: 220 15% 70%;
+
+    --accent: 233 24% 24%;
+    --accent-foreground: 210 30% 96%;
+
+    --destructive: 350 100% 66%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 233 22% 26%;
+    --input: 233 22% 26%;
+    --ring: 221 100% 66%;
+
+    /* Native controls render dark → select dropdowns show light text on a dark
+       popup instead of faint text on the browser's default white popup. */
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Native <select> popups don't inherit the theme, so options render as faint
+     text on the browser's default white background in dark mode. Force the
+     popover colours explicitly (respected by the native dropdown on Windows). */
+  select option,
+  select optgroup {
+    background-color: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+  }
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(2.5rem, -2rem, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(-2rem, 2.5rem, 0) scale(0.95);
+  }
+}
+
+@keyframes orb-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-2rem, 2.5rem, 0) scale(0.95);
+  }
+  66% {
+    transform: translate3d(2.5rem, -2rem, 0) scale(1.05);
+  }
+}
+
+/* ─── CKEditor (rich-text editor for report Scanning Methodology) ─── */
+.rich-ck .ck-editor__editable_inline {
+  min-height: 300px;
+  max-height: 520px;
+}
+/* Compact variant for short rich fields (framework, activity type, approach). */
+.rich-field-compact .rich-ck .ck-editor__editable_inline {
+  min-height: 96px;
+  max-height: 260px;
+}
+/* Keep the editor surface readable (light document on the dark app). */
+.rich-ck .ck.ck-editor__main > .ck-editor__editable {
+  background: #ffffff;
+  color: #111827;
+}
+/* Bullet markers mirror the generated .docx: ➢ → o → ▪ per nesting level
+   (string list-style-type falls back to the keyword where unsupported). */
+.rich-ck .ck.ck-content ul {
+  list-style: disc;
+  list-style-type: '➢  ';
+  padding-left: 1.5rem;
+}
+.rich-ck .ck.ck-content ul ul {
+  list-style: circle;
+  list-style-type: 'o  ';
+}
+.rich-ck .ck.ck-content ul ul ul {
+  list-style: square;
+  list-style-type: '▪  ';
+}
+.rich-ck .ck.ck-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}

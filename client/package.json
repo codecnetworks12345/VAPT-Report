@@ -1,0 +1,25 @@
+{
+  "name": "cyberops-pm-tool",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CyberOps Project Management Tool — enterprise VAPT lifecycle platform for Codec Networks",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.4",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "turbo": "^2.10.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

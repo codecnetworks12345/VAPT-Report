@@ -1,0 +1,15 @@
+
+> server@1.0.0 dev
+> tsx watch src/server.ts
+
+Server running on http://localhost:4000
+prisma:error 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `N/A`. Message: `Can't reach database server at db.bwulmyidwmrtilbkvwgk.supabase.co`
+❌ Database connection failed: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `N/A`. Message: `Can't reach database server at db.bwulmyidwmrtilbkvwgk.supabase.co`

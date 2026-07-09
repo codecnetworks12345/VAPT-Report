@@ -1,0 +1,403 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  business_head
+  account_manager
+  technical_head
+  technical_lead
+  l3
+  l2
+  l1
+  intern
+  finance
+  qa
+  client
+}
+
+enum ReportStatus {
+  draft
+  final
+}
+
+enum Stage1Status {
+  Ongoing
+  Completed
+}
+
+enum Stage2Status {
+  Due
+  Ongoing
+  Completed
+}
+
+enum Severity {
+  Critical
+  High
+  Medium
+  Low
+  Informational
+}
+
+enum NewOrRepeat {
+  New
+  Repeat
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  role         Role
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("users")
+}
+
+/// A customer organisation. Reports keep a snapshot copy of the client details
+/// they were issued with (audit documents must not change retroactively), but
+/// this is the live master record.
+model Client {
+  id              String    @id @default(uuid())
+  name            String    @unique
+  address         String?
+  spocName        String?
+  spocDesignation String?
+  spocEmail       String?
+  projects        Project[]
+  reports         Report[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("clients")
+}
+
+model Project {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  name          String
+  type          String
+  status        String
+  targetEndDate DateTime?
+  clientId      String?
+  client        Client?   @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  reports       Report[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([clientId])
+  @@map("projects")
+}
+
+/// A report deliverable. The "Cover & Document Control" section lives on this
+/// root record; later sections (methodology, scope, findings, ...) attach via
+/// their own tables keyed by reportId so the report grows section by section.
+///
+/// NOTE: uniqueness of (projectId, reportTypeId) for NON-deleted reports is
+/// enforced by a partial unique index created in raw migration SQL
+/// (`reports_project_reporttype_active_key` WHERE "deletedAt" IS NULL) —
+/// Prisma can't express partial indexes, so don't add @@unique here and don't
+/// let `migrate dev` drop that index.
+model Report {
+  id             String                @id @default(uuid())
+  projectId      String?
+  project        Project?              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tools          ReportTool[]
+  methodology    ReportMethodology?
+  scopeAssets    ReportScopeAsset[]
+  teamMembers    ReportTeamMember[]
+  scanningPhases ReportScanningPhase[]
+  findings       ReportFinding[]
+  auditTypes     ReportAuditType[]
+
+  // ── Document control ──
+  documentId   String       @unique // CNPL-DDMMYYYY-NNN (server-assigned daily sequence)
+  reportTypeId String
+  reportType   ReportType   @relation(fields: [reportTypeId], references: [id], onDelete: Restrict)
+  status       ReportStatus @default(draft)
+
+  // ── Cover · client & point of contact ──
+  // clientId links the live client record; the name/address/SPOC columns are a
+  // point-in-time snapshot printed in the document (intentional duplication).
+  clientId        String?
+  client          Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientName      String
+  clientAddress   String?
+  spocName        String?
+  spocDesignation String?
+  spocEmail       String?
+  scope           String?
+
+  // ── Cover · dates ──
+  reportReleaseDate DateTime? @db.Date
+  releaseDate       DateTime? @db.Date
+  periodStart       DateTime? @db.Date
+  periodEnd         DateTime? @db.Date
+
+  // ── Audit timeline ──
+  stage1Status Stage1Status? @default(Ongoing)
+  stage1Start  DateTime?     @db.Date
+  stage1End    DateTime?     @db.Date
+  stage1Days   Int           @default(0) // derived cache of (stage1End - stage1Start)
+  stage2Status Stage2Status? @default(Due)
+  stage2Start  DateTime?     @db.Date
+  stage2End    DateTime?     @db.Date
+  stage2Days   Int           @default(0) // derived cache of (stage2End - stage2Start)
+
+  deletedAt DateTime? // soft delete — reports are audit artefacts, never hard-deleted
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([projectId])
+  @@index([clientId])
+  @@map("reports")
+}
+
+/// Join table: the assessment types selected on a report's cover (M:N).
+model ReportAuditType {
+  reportId         String
+  report           Report         @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  assessmentTypeId String
+  assessmentType   AssessmentType @relation(fields: [assessmentTypeId], references: [id], onDelete: Cascade)
+  sortOrder        Int            @default(0)
+
+  @@id([reportId, assessmentTypeId])
+  @@index([assessmentTypeId])
+  @@map("report_audit_types")
+}
+
+/// The "Objective, Approach & Methodology" section for one report (1:1).
+/// Its own table so the report grows section by section.
+model ReportMethodology {
+  id            String   @id @default(uuid())
+  reportId      String   @unique
+  report        Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  summary       String?  @db.Text // Introduction "Summary" paragraph (rendered above Objective)
+  objective     String?  @db.Text
+  approach      String?  @db.Text // bullet list, one per line
+  framework     String?
+  activityType  String?
+  auditApproach String?
+  scanningIntro String?  @db.Text
+  scanningHtml  String?  @db.Text // rich-text Scanning Methodology body (page 11)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("report_methodology")
+}
+
+/// The "Engagement Scope" asset rows for one report (1:many).
+/// Asset Description + Criticality are required; the rest are optional.
+/// criticality is guarded by a CHECK constraint (raw SQL migration).
+model ReportScopeAsset {
+  id          String   @id @default(uuid())
+  reportId    String
+  report      Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  description String // Asset Description — snapshot of a Type of Audit/Assessment name
+  criticality String // Critical / High / Medium / Low (CHECK-constrained)
+  internalIp  String?
+  url         String?
+  publicIp    String?
+  location    String?
+  hash        String?
+  version     String?
+  other       String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([reportId])
+  @@map("report_engagement_scope")
+}
+
+/// A scanning-methodology phase (page 11) for one report (1:many): a title plus
+/// its bullet points (one per line). Pre-filled with the standard 6 phases.
+model ReportScanningPhase {
+  id        String   @id @default(uuid())
+  reportId  String
+  report    Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  title     String
+  points    String?  @db.Text // bullet points, one per line
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([reportId])
+  @@map("report_scanning_phases")
+}
+
+/// The "Details of the Auditing team" rows for one report (1:many).
+/// Intentional snapshot of the TeamMember catalog (audit document).
+/// certInListed is guarded by a CHECK constraint (raw SQL migration).
+model ReportTeamMember {
+  id           String   @id @default(uuid())
+  reportId     String
+  report       Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  name         String
+  designation  String?
+  email        String?
+  quals        String? // Professional Qualifications / Certifications
+  certInListed String? // "Yes" / "No" (CHECK-constrained) — listed on CERT-In snapshot
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([reportId])
+  @@map("report_team")
+}
+
+/// The "Tools / Software Used" rows for a specific report. Seeded from the
+/// assessment-tools catalog when a type is selected, but stored per-report so a
+/// project can carry its own extra/edited tools (intentional snapshot).
+/// source is guarded by a CHECK constraint (raw SQL migration).
+model ReportTool {
+  id        String   @id @default(uuid())
+  reportId  String
+  report    Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  name      String
+  version   String?
+  source    String // "Open Source" | "Licensed" (CHECK-constrained)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([reportId])
+  @@map("report_tools")
+}
+
+/// The "Findings" rows for a report (1:many). Each finding feeds both the
+/// Executive Summary table and the Detailed Observations block.
+model ReportFinding {
+  id                     String                  @id @default(uuid())
+  reportId               String
+  report                 Report                  @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  title                  String
+  affectedAsset          String?
+  cveCwe                 String?
+  cvss                   String?
+  severity               Severity                @default(Medium)
+  newOrRepeat            NewOrRepeat?            @default(New)
+  reference              String? // Reference URL
+  actionableOneLiner     String?                 @db.Text
+  description            String?                 @db.Text
+  impact                 String?                 @db.Text
+  recommendation         String?                 @db.Text // short — Executive Summary column
+  detailedRecommendation String?                 @db.Text // long — Detailed Observations row
+  pocText                String?                 @db.Text // steps to reproduce / PoC
+  evidence               ReportFindingEvidence[]
+  sortOrder              Int                     @default(0)
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+
+  @@index([reportId])
+  @@map("report_findings")
+}
+
+/// One evidence image (base64 data URL) attached to a finding. Split out of
+/// report_findings so finding rows stay small and images load only when needed.
+model ReportFindingEvidence {
+  id        String        @id @default(uuid())
+  findingId String
+  finding   ReportFinding @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  data      String        @db.Text // base64 data URL
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+
+  @@index([findingId])
+  @@map("report_finding_evidence")
+}
+
+/// A "Type of Audit Report" option (e.g. First Audit Report). Managed from the
+/// Assessment Details screen and used to populate the cover's report-type
+/// dropdown instead of a hardcoded list.
+model ReportType {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  sortOrder Int      @default(0)
+  reports   Report[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("report_types")
+}
+
+/// A reusable team member (auditor) in the master catalog. Managed from the
+/// "Team" screen and pulled into a report's Auditing Team without re-typing.
+/// certInListed is guarded by a CHECK constraint (raw SQL migration).
+model TeamMember {
+  id           String   @id @default(uuid())
+  name         String
+  designation  String?
+  email        String?
+  quals        String? // Professional Qualifications / Certifications
+  certInListed String?  @default("No") // "Yes" / "No" (CHECK-constrained)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("team_members")
+}
+
+/// A type of assessment / service (e.g. "Web Application", "API"). Managed from
+/// the "Types of assessment" screen and used to populate the assessment-details
+/// dropdown.
+model AssessmentType {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  description String?           @db.Text
+  detail      AssessmentDetail?
+  tools       AssessmentTool[]
+  reportLinks ReportAuditType[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@map("assessment_types")
+}
+
+/// A tool/software entry belonging to an assessment type (many per type).
+/// source is guarded by a CHECK constraint (raw SQL migration).
+model AssessmentTool {
+  id               String         @id @default(uuid())
+  assessmentTypeId String
+  assessmentType   AssessmentType @relation(fields: [assessmentTypeId], references: [id], onDelete: Cascade)
+  name             String // Tool / Software
+  version          String? // e.g. "10.7.2", "Latest", "—"
+  source           String // "Open Source" | "Licensed" (CHECK-constrained)
+  sortOrder        Int            @default(0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([assessmentTypeId])
+  @@map("assessment_tools")
+}
+
+/// The standard Objective and Approach boilerplate for one assessment type.
+/// One detail per type (1:1 via the unique foreign key).
+model AssessmentDetail {
+  id               String         @id @default(uuid())
+  assessmentTypeId String         @unique
+  assessmentType   AssessmentType @relation(fields: [assessmentTypeId], references: [id], onDelete: Cascade)
+  // ── Introduction ──
+  summary          String?        @db.Text // Introduction "Summary" boilerplate for this type
+  objective        String?        @db.Text
+  approach         String?        @db.Text
+  // ── Audit Methodology / Framework (rich-text / HTML) ──
+  framework        String?        @db.Text // Audit Methodology / Framework
+  activityType     String?        @db.Text // Activity Type
+  auditApproach    String?        @db.Text // Audit Approach (Box Testing model)
+  scanningHtml     String?        @db.Text // Scanning Methodology (page 11) — text, bullets & images
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@map("assessment_details")
+}

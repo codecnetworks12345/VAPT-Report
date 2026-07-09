@@ -1,0 +1,337 @@
+
+================================================================================
+AUDIT METADATA FORMAT
+================================================================================
+Sheets: ['0. Instructions', '1. Auditor Details', '2. Audits Completed', '3. Security Issues', '4. Manpower involved in audits', 'Hidden Sheet- Options', 'sub-sector']
+
+--- Sheet: '0. Instructions' (15 rows x 14 cols) ---
+  R01: Framework for Assessing Vulnreablities and Audi... |  |  |  |  |  |  |  |  |  |  |  |  |  
+  R02:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  | TLP: AMBER |  |  |  |  |  |  | 
+  R04: S.No. | Instructions |  |  |  |  |  |  |  |  |  |  |  | 
+  R05: 1 | This document is intended for CERT-In empanelle... |  |  |  |  |  |  |  |  |  |  |  | 
+  R06: 2 | Organisations to provide data for both first au... |  |  |  |  |  |  |  |  |  |  |  | 
+  R07: 3 | Data needs to be provided ONLY in the format pr... |  |  |  |  |  |  |  |  |  |  |  | 
+  R08: 4 | Don't change or modify any of the field as data... |  |  |  |  |  |  |  |  |  |  |  | 
+  R09: 5 | Filled excel sheet needs to be submitted to aud... |  |  |  |  |  |  |  |  |  |  |  | 
+  R10: 6 | Executive summaries and audit reports of the co... |  |  |  |  |  |  |  |  |  |  |  | 
+  R11: 7 | Senior Management of organisations must ensure ... |  |  |  |  |  |  |  |  |  |  |  | 
+  R12: 8 | As per empanelment terms and condition, it is m... |  |  |  |  |  |  |  |  |  |  |  | 
+  R13: 9 | This document is marked as TLP:AMBER. Document ... |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15: © Indian Computer Emergency Response Team (CERT... |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: '1. Auditor Details' (1048574 rows x 6 cols) ---
+  R01: Details of Auditing Organisation |  |  |  |  | 
+  R02: S.no. | Question | Response |  |  | 
+  R03: 1 | Name of Organisation | Codec Networks Private Limited |  |  | 
+  R04: 2 | Data Validated by <Name of Person from Senior M... | Piyush Mittal |  |  | 
+  R05: 3 | Designation | Head – Projects |  |  | 
+  R06: 4 | Contact Details (Email) | piyush@codecnetworks.com |  |  | 
+  R07: 5 | Contact Details (Mobile) | 9911738718 |  |  | 
+  R08: 6 | Audit Start Date | 2025-01-07 00:00:00 |  |  | 
+  R09: 7 | Audit End Date | 2025-01-11 00:00:00 |  |  | 
+  R10: \ |  |  |  |  | 
+  R11:  |  |  |  |  | 
+  R12:  |  |  |  |  | 
+  R13:  |  |  |  |  | 
+  R14:  |  |  |  |  | 
+  R15:  |  |  |  |  | 
+  R16:  |  |  |  |  | 
+  R17:  |  |  |  |  | 
+  R18:  |  |  |  |  | 
+  R19:  |  |  |  |  | 
+  R20:  |  |  |  |  | 
+
+--- Sheet: '2. Audits Completed' (15 rows x 24 cols) ---
+  R01: Details of completed audits |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R02:  |  |  |  |  |  |  |  |  |  |  | Questionnaire related to audit criteria and che... |  |  |  |  | Patching Status  |  |  |  |  |  |  | 
+  R03: S NO. | Name of Auditee organization | Category of Organization | Sector of Organization | Sub Sector | Type of audit | Please Specify 
+type of Audit
+(if selected 
+Any... | Details of web site/name of 
+application/no. of... | Reason for 
+conducting 
+Audit | Standards 
+Used 
+for 
+conducting
+ Audit | Challenges 
+in 
+conducting 
+Audits | Compliance to financial sector regulatory bodie... | Compliance to regulatory bodies guidelines/circ... | Compliance to CERT-In directions under sub-sect... | Compliance to CEA (Cyber Security in Power Sect... | Any other domestic regulation, directions, guid... | Type of Audit Report(First Audit Report/Follow ... | No. of 
+vulnerabilities/ security issues report... | No. of days taken by Client to patch the vulner... | Durations 
+(in days) between 
+end of FIRST audi... | No. of 
+open issues 
+after 
+follow-up 
+audits | Geographical 
+detail of 
+Client 
+(State/UT) | Date of Audit Completion | Date of 
+last audit 
+of same infrastructure
+  R04:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: '3. Security Issues' (204 rows x 7 cols) ---
+  R01: Details of Vulnerability / Security Issues (Org... |  |  |  |  |  | 
+  R02: S NO. | Name of Auditee organization | Audited infrastructure details | Name of Vulnerability / Security Issues as per ... | CVE/CWE 
+Reference 
+Number | Severity of 
+Issue | Reference
+  R03:  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  | 
+  R16:  |  |  |  |  |  | 
+  R17:  |  |  |  |  |  | 
+  R18:  |  |  |  |  |  | 
+  R19:  |  |  |  |  |  | 
+  R20:  |  |  |  |  |  | 
+
+--- Sheet: '4. Manpower involved in audits' (16 rows x 11 cols) ---
+  R01: S.No | Name of employee | E-mail ID | Certifications(Yes/No) |  |  |  |  |  |  | Experience in Cyber Security 
+Audit (No. of Years)
+  R02:  |  |  | CISSP | CISA | CISM | ISO | DISA | OSCP | CEH | 
+  R03:  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  | 
+  R16:  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'Hidden Sheet- Options' (202 rows x 17 cols) ---
+  R01: Jan-March | 2023 | Central Ministry/ Department | Agriculture | Any other(Pls specify in adjacent column) | Certificate of compliance like ISO 27001 | Andaman and Nicobar | Coding Error | Critical | GDPR/HIPPA/ENISA | 1 | 1 | 0 | 0 | Part of Comprehensive audit | Yes | First Audit Report
+  R02: April-June | 2024 | Organization under Government Department | Defence | API Security Audit | Certificate of safe hosting | Andhra Pradesh  | Configuration Error | High | ISACA Guidelines / CIS Benchmarks | 2 | 2 | 1 | 1 | Separate Audit | No | Follow up Report
+  R03: July-September | 2025 | Private Sector | Education | Cloud Security Audit  | Change in process or infrastructure | Arunachal Pradesh  | Deployment Error | Informational | ISO 27001, IEC, NERC, COBIT Standards | 3 | 3 | 2 | 2 |  | Not Applicable | 
+  R04: October-December | 2026 | Public sector organisations | Energy | Compliance to Standard/Framework/Policies Relat... | Government directions | Assam  | Design Error | Low | MITRE ATT&CK framework | 4 | 4 | 3 | 3 |  |  | 
+  R05:  | 2027 | State Government Department | Finance | Digital Forensic Readiness Assessment | Incident/ Breach in Organisation | Bihar  | Operation Error | Medium | Mobile Application Security Verification Standa... | 5 | 5 | 4 | 4 |  |  | 
+  R06:  |  |  | Healthcare | Industrial Control Systems (ICS) / SCADA Audit  | Incident/ Breach in Sector | Chandigarh | Vulnerable Software Versions |  | National Institute of Standards and Technology ... | 6 | 6 | 5 | 5 |  |  | 
+  R07:  |  |  | Information_and_Broadcasting | IoT Security Assessment  | New application/ Infrastructure | Chhattisgarh  |  |  | Open Web Application Security Project (OWASP) | 7 | 7 | 6 | 6 |  |  | 
+  R08:  |  |  | Information_and_Communication_Technology | Mobile Application Audit | Not Known | Dadra and Nagar Haveli and Daman and Diu |  |  | OSSTMM or PTES | 8 | 8 | 7 | 7 |  |  | 
+  R09:  |  |  | Law_Enforcement_and_Security | Network Infrastructure Audits  | Periodic Audit as per  Policy of organisation. | Delhi |  |  | Other (Pls specify in adjacent column) | 9 | 9 | 8 | 8 |  |  | 
+  R10:  |  |  | Public_Essential_Services_and_Utilities | Process Audit | Regulatory directions | Goa  |  |  | OWASP Mobile Top 10 | 10 | 10 | 9 | 9 |  |  | 
+  R11:  |  |  | Space | Red Team Assessment | Third Party Initiated | Gujarat |  |  | OWASP Top 10 | 11 | 11 | 10 | 10 |  |  | 
+  R12:  |  |  | Transportation | Source Code Review |  | Haryana |  |  | PCI DSS | 12 | 12 | 11 | 11 |  |  | 
+  R13:  |  |  |  | VAPT-Infrastructure |  | Himachal Pradesh |  |  | Regulatory Bodies Guidelines like RBI, IRDAI, S... | 13 | 13 | 12 | 12 |  |  | 
+  R14:  |  |  |  | VAPT-Application |  | Jammu and Kashmir |  |  | Regulatory Bodies Guidelines like UIDAI, CERT-I... | 14 | 14 | 13 | 13 |  |  | 
+  R15:  |  |  |  | Website /Web Application Audit  |  | Jharkhand |  |  | SANS 25 | 15 | 15 | 14 | 14 |  |  | 
+  R16:  |  |  |  | Wireless security audit  |  | Karnataka  |  |  | UIDAI - AUA and KUA Audits | 16 | 16 | 15 | 15 |  |  | 
+  R17:  |  |  |  |  |  | Kerala |  |  | Web Application Security Consortium (WASC) | 17 | 17 | 16 | 16 |  |  | 
+  R18:  |  |  |  |  |  | Ladakh |  |  |  | 18 | 18 | 17 | 17 |  |  | 
+  R19:  |  |  |  |  |  | Lakshadweep |  |  |  | 19 | 19 | 18 | 18 |  |  | 
+  R20:  |  |  |  |  |  | Madhya Pradesh |  |  |  | 20 | 20 | 19 | 19 |  |  | 
+
+--- Sheet: 'sub-sector' (11 rows x 12 cols) ---
+  R01: Defence | Education | Energy | Finance | Healthcare | Information_and_Broadcasting | Information_and_Communication_Technology | Law_Enforcement_and_Security | Public_Essential_Services_and_Utilities | Space | Transportation | Agriculture
+  R02: Defence | Education | Nuclear Energy | Banking | Healthcare services | Information_and_Broadcasting | Information_and_Communication_Technology | Law_Enforcement_and_Security | Building and Construction | Space | Air Transportation | Agriculture
+  R03:  |  | Oil and Gas | Financial Services and Tax | Medical devices |  |  |  | Emergency Services |  | Land Transportation | 
+  R04:  |  | Power | Insurance | Pharmaceuticals |  |  |  | Food, Textiles and Consumer Goods |  | Water Transportation | 
+  R05:  |  | Renewable Energy | Market Infrastructure Institutions |  |  |  |  | Heavy industries |  |  | 
+  R06:  |  |  | PFRDA |  |  |  |  | Postal Services |  |  | 
+  R07:  |  |  | NHB |  |  |  |  | Public administration |  |  | 
+  R08:  |  |  |  |  |  |  |  | Retail services |  |  | 
+  R09:  |  |  |  |  |  |  |  | Sports, cultural activities, Trade Fairs and En... |  |  | 
+  R10:  |  |  |  |  |  |  |  | Tourism & Hospitality |  |  | 
+  R11:  |  |  |  |  |  |  |  | Water and Sewage Utilities |  |  | 
+
+================================================================================
+CNPL PROJECT MANAGEMENT
+================================================================================
+Sheets: ['Sales Driven', 'VAPT Orders Stage 1 Status', 'VAPT Orders Stage 2 Status', 'Blusapphire VAPT Stage 1', 'Blusapphire VAPT Stage 2', 'SEBI VAPT FY 25 26', 'SEBI DAT FY 25 26', 'Bisag Status', 'Shivalik Status', 'Shivalik FY 25-26', 'Haryana Space Applications Cent']
+
+--- Sheet: 'Sales Driven' (167 rows x 14 cols) ---
+  R01: S. No. | Client Name | Project Type (VAPT/PT/Config Review/etc.) | Scope Type (Web/Mobile/API/Infra/Cloud/OT/etc.) | Sales Owner | Stage 1 Submitted to Client (Y/N) | Stage 1 Submission Date | Reminder Sent to Sales for Billing (Y/N) | Stage 2 Closure Date | Remark for Stage 1 & 2 Gaps | Risk/Delay Reason | Next Follow-up Date | Overall Project Status (Ongoing/Closed/On-Hold) | Remarks/Notes
+  R02:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'VAPT Orders Stage 1 Status' (1676 rows x 48 cols) ---
+  R01: Project Status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R02:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R03: S. No. | Tech Member Name | Project Name | UNIT | Scope Type | Date of Commence | Date of submission | Account Manager | Column 9 | Stage 2 | Extra |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'VAPT Orders Stage 2 Status' (1676 rows x 47 cols) ---
+  R01: Project Status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R02:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R03: S. No. | Tech Member Name | Project Name | Scope Detail | Scope Type | Date of Start | Date of submission | Account Manager | Stage 2 Status | CNPL Remarks |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'Blusapphire VAPT Stage 1' (22 rows x 11 cols) ---
+  R01: Sr no | Client Name | Scope Type | Start date | Completion date | Client Details | Access Details | Alined Person | Status | Remark | Account Manager remarks
+  R02:  |  |  |  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'Blusapphire VAPT Stage 2' (15 rows x 8 cols) ---
+  R01: Sr no | Client Name | Scope Type | Start date | Completion date | Status | Remark | Closure Status
+  R02:  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  | 
+
+--- Sheet: 'SEBI VAPT FY 25 26' (9 rows x 6 cols) ---
+  R01:  |  |  |  |  | 
+  R02:  |  |  |  |  | 
+  R03:  |  |  |  |  | 
+  R04:  |  |  |  |  | 
+  R05:  |  |  |  |  | 
+  R06:  |  |  |  |  | 
+  R07:  |  |  |  |  | 
+  R08:  |  |  |  |  | 
+  R09:  |  |  |  |  | 
+
+--- Sheet: 'SEBI DAT FY 25 26' (1 rows x 1 cols) ---
+  R01: 
+
+--- Sheet: 'Bisag Status' (999 rows x 26 cols) ---
+  R01: Sr no. | Web application | url | Status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R02:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'Shivalik Status' (37 rows x 8 cols) ---
+  R01: S.No. | Application Name | Platform | Stage 1 Testing dates | Stage 1 SAT Report Status | Stage 1 SAT report Release Dates | Stage 2 Post Revalidation Audit | Remarks
+  R02:  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  | 
+
+--- Sheet: 'Shivalik FY 25-26' (45 rows x 9 cols) ---
+  R01: S.No. | Application Name | Platform | Testing Status | Stage 1 Testing dates | Stage 1 SAT Report Status | Stage 1 SAT report Release Dates | Stage 2 Post Revalidation Audit | Remarks
+  R02:  |  |  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  |  |  | 
+
+--- Sheet: 'Haryana Space Applications Cent' (29 rows x 7 cols) ---
+  R01: S.No. | Application Name | Platform | URL | Stage 1 Status | Stage 2 Status | Remarks
+  R02:  |  |  |  |  |  | 
+  R03:  |  |  |  |  |  | 
+  R04:  |  |  |  |  |  | 
+  R05:  |  |  |  |  |  | 
+  R06:  |  |  |  |  |  | 
+  R07:  |  |  |  |  |  | 
+  R08:  |  |  |  |  |  | 
+  R09:  |  |  |  |  |  | 
+  R10:  |  |  |  |  |  | 
+  R11:  |  |  |  |  |  | 
+  R12:  |  |  |  |  |  | 
+  R13:  |  |  |  |  |  | 
+  R14:  |  |  |  |  |  | 
+  R15:  |  |  |  |  |  | 

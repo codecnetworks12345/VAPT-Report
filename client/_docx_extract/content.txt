@@ -1,0 +1,400 @@
+﻿Build a modern enterprise-grade web application named “CyberOps Project Management Tool” for a cybersecurity company that provides:
+Web Application VAPT 
+API VAPT 
+Mobile Application VAPT 
+Network VAPT 
+Cloud Security Assessments 
+Red Team Operations 
+Active Directory Assessments 
+Wireless Assessments 
+SCADA / ICS / OT Security Assessments 
+Onsite VAPT Engagements 
+SOC / Threat Hunting Services 
+The objective of this platform is to completely replace manual project management spreadsheets, manual audit metadata feeding, project tracking sheets, employee tracking sheets, billing tracking sheets, and manual coordination processes.
+The platform must automate the entire lifecycle of cybersecurity projects from lead onboarding to final billing closure.
+CORE BUSINESS FLOW
+STEP 1 – LEAD GENERATION & CLIENT ONBOARDING
+Business Head / Account Manager receives a lead.
+Features required:
+Client onboarding management 
+Organization profile creation 
+Contact person management 
+NDA status tracking 
+Proposal & quotation management 
+Pre-sales meeting notes 
+Scope collection forms 
+Project onboarding forms 
+Multi-project support per client 
+Upload functionality for: 
+Scope documents 
+Architecture diagrams 
+IP lists 
+APK/IPA files 
+VPN files 
+Credentials 
+API collections 
+Rules of engagement 
+SOW documents 
+System should support multiple projects under one client.
+STEP 2 – PRE-REQUISITE COLLECTION
+Technical Lead sends prerequisite sheet.
+Required modules:
+Dynamic prerequisite checklist 
+Service-specific prerequisites 
+Status tracking: 
+Pending 
+Received 
+Incomplete 
+Approved 
+Secure document storage 
+Encryption for sensitive files 
+Client portal for uploading required files 
+Auto-reminders for pending prerequisites 
+STEP 3 – RESOURCE ALLOCATION
+Technical Lead allocates project to L1/L2/L3 based on:
+Skillset 
+Availability 
+Workload 
+Technology expertise 
+Project complexity 
+SLA timelines 
+Features required:
+Employee skill matrix 
+Utilization dashboard 
+Availability tracker 
+Assignment engine 
+Internal comments 
+Timeline estimator 
+Resource planning calendar 
+Roles:
+Business Head 
+Account Manager 
+Technical Head 
+Technical Lead 
+L3 
+L2 
+L1 
+Intern 
+Finance Team 
+QA Team 
+Client (restricted portal) 
+STEP 4 – STAGE 1 ASSESSMENT MANAGEMENT
+Assigned employee performs assessment.
+Features required:
+Project task dashboard 
+Vulnerability tracker 
+Evidence upload 
+POC management 
+Risk rating management 
+CWE/CVE mapping 
+OWASP mapping 
+MITRE ATT&CK mapping 
+CVSS scoring 
+Screenshot storage 
+Testing checklist 
+Notes section 
+Draft report management 
+QA review workflow 
+Status tracking 
+Project states:
+Not Started 
+In Progress 
+Under Review 
+QA Review 
+Sent to Client 
+Awaiting Patch 
+Stage 2 Pending 
+Closed 
+STEP 5 – STAGE 2 VALIDATION (MULTIPLE ITERATIONS)
+This is critical.
+The platform MUST support unlimited Stage 2 iterations.
+Example:
+Stage 2 Round 1 
+Stage 2 Round 2 
+Stage 2 Round 3 
+etc. 
+For each iteration:
+Revalidation tracking 
+Vulnerability closure verification 
+Patch evidence upload 
+Reopened vulnerability support 
+Status: 
+Open 
+Partially Fixed 
+Fixed 
+Risk Accepted 
+False Positive 
+Audit trail for every iteration 
+Timeline tracking 
+Client communication logs 
+STEP 6 – REPORTING & METADATA AUTOMATION
+The system must automatically generate:
+REPORT TYPES
+Executive reports 
+Technical reports 
+Vulnerability tracker 
+Compliance summary 
+Red Team reports 
+Employee Monthly performance reports 
+Client-wise reports 
+Employee-wise reports 
+
+AUDIT METADATA AUTOMATION
+This is a major requirement.
+The platform should:
+Read uploaded audit metadata template 
+Automatically populate Sheet 2 and Sheet 3 
+Auto-fill data based on project activities 
+Export downloadable Excel files 
+Support scheduled metadata generation every 5 days 
+Maintain historical metadata records 
+Support custom metadata formats 
+Use libraries for Excel automation.
+
+EMPLOYEE PERFORMANCE MANAGEMENT
+Create advanced analytics dashboards.
+Track:
+Projects allocated 
+Projects completed 
+Timeline adherence 
+SLA compliance 
+Average closure time 
+Vulnerabilities identified: 
+Critical 
+High 
+Medium 
+Low 
+Informational 
+Reopen ratio 
+QA rejection rate 
+Billable utilization 
+Employee productivity trends 
+Team-wise metrics 
+Monthly performance scorecards 
+Include:
+Graphs 
+Heatmaps 
+Leaderboards 
+KPI widgets 
+
+BILLING & FINANCE MANAGEMENT
+Features:
+PO tracking 
+Invoice generation 
+Payment tracking 
+Pending invoices 
+Revenue dashboard 
+Client-wise billing 
+Project profitability 
+GST support 
+AMC tracking 
+Renewal reminders 
+
+CLIENT PORTAL
+Clients should be able to:
+View project status 
+Upload files 
+Download reports 
+View vulnerabilities 
+Track remediation progress 
+Raise queries 
+Request meetings 
+Approve closures 
+
+COMMUNICATION & WORKFLOW ENGINE
+Required features:
+Internal comments 
+Activity timeline 
+Notifications 
+Email automation 
+SLA reminders 
+Escalation workflows 
+Meeting scheduler 
+Approval workflows 
+
+DASHBOARDS REQUIRED
+Executive Dashboard
+Revenue 
+Open projects 
+Delayed projects 
+Team utilization 
+Risk trends 
+Technical Dashboard
+Vulnerabilities 
+Active assessments 
+QA queue 
+SLA status 
+Finance Dashboard
+Invoice status 
+Pending payments 
+Revenue forecasts 
+Employee Dashboard
+Assigned tasks 
+Deadlines 
+Productivity 
+Recent activities 
+
+ADVANCED FEATURES
+Include:
+RBAC (Role Based Access Control) 
+Multi-tenancy 
+Audit logging 
+MFA authentication 
+Secure document vault 
+File encryption 
+Real-time notifications 
+ElasticSearch global search 
+AI-powered project insights 
+AI vulnerability summarization 
+AI report drafting assistance 
+AI resource allocation recommendations 
+AI SLA prediction 
+Dark mode 
+Modern cybersecurity-themed UI 
+Responsive design 
+Kanban boards 
+Timeline/Gantt charts 
+Calendar views 
+
+UI/UX REQUIREMENTS
+Design must be:
+Ultra-modern 
+Enterprise-grade 
+Cybersecurity-themed 
+Glassmorphism + minimal UI 
+Smooth animations 
+Dark/light mode 
+Dashboard-first architecture 
+Similar quality to: 
+Jira 
+Linear 
+Monday.com 
+Notion 
+ClickUp 
+Drata 
+HackerOne 
+Use:
+Modern cards 
+Dynamic charts 
+Interactive tables 
+Beautiful analytics 
+Realtime updates 
+
+RECOMMENDED TECH STACK
+FRONTEND
+Use whichever is open source and easy to use collaborate with:
+Next.js 15 
+React 
+TypeScript 
+TailwindCSS 
+ShadCN UI 
+Framer Motion 
+Zustand / Redux Toolkit 
+TanStack Query 
+Recharts / ECharts 
+
+BACKEND
+Use whichever is open source and easy to use collaborate with:
+FastAPI (preferred)OR 
+NestJS 
+Architecture:
+Microservices-ready 
+REST + WebSocket support 
+Background workers 
+Queue management 
+
+DATABASE
+Use whichever is open source and easy to use collaborate with:
+Primary DB:
+PostgreSQL 
+Additional:
+Redis (cache/queues) 
+AUTHENTICATION
+Use whichever is open source and easy to use collaborate with:
+KeycloakOR 
+Auth.jsOR 
+JWT + RBAC + MFA 
+
+
+SECURITY REQUIREMENTS
+Since this is a cybersecurity management platform:
+Implement:
+Secure coding practices 
+OWASP Top 10 protections 
+CSP headers 
+Rate limiting 
+Audit trails 
+Encrypted secrets 
+Secure session handling 
+File validation 
+Malware scanning for uploads 
+Granular permissions 
+Activity logging 
+
+DATABASE MODULES REQUIRED
+Design proper schemas for:
+Users 
+Roles 
+Clients 
+Projects 
+Assets 
+Assessments 
+Vulnerabilities 
+Stage 2 Iterations 
+Reports 
+Metadata 
+Billing 
+Invoices 
+Employee Metrics 
+Notifications 
+Audit Logs 
+Meetings 
+Attachments 
+SLA Tracking 
+
+
+REPORTING ENGINE
+Build a flexible reporting engine capable of:
+DOCX export 
+PDF export 
+XLSX export 
+Custom templates 
+Branding support 
+Multi-client formatting 
+
+PERFORMANCE & SCALABILITY
+The system should support:
+Thousands of projects 
+Multi-client environments 
+Concurrent users 
+Heavy file uploads 
+Long-term scalability 
+
+DELIVERABLES REQUIRED
+Generate:
+Full frontend 
+Full backend 
+Database schema 
+API documentation 
+Docker deployment 
+CI/CD pipeline 
+RBAC system 
+Complete dashboards 
+Report generation engine 
+Metadata automation engine 
+Secure file handling system 
+Responsive UI 
+Seed data 
+Testing framework 
+Production-ready architecture 
+
+FINAL OUTPUT EXPECTATION
+The generated application should feel like a professional enterprise SaaS cybersecurity operations platform capable of replacing:
+Excel tracking sheets 
+Manual project management 
+Manual metadata management 
+Manual employee tracking 
+Manual billing tracking 
+Manual SLA management 
+The final product should be scalable, secure, modern, and production-ready.
+
